@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Angel | The Void</title>
+    <style>
+        /* --- RESET & BASICS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace; /* Retro/Tech vibe */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- GRADIENT BACKGROUND --- */
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #000000 70%);
+            z-index: -1;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-weight: normal; letter-spacing: -1px; }
+        .highlight { color: #bfa1ff; text-shadow: 0 0 10px rgba(191, 161, 255, 0.4); }
+        
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* --- SECTION 1: INTRO --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.1rem; opacity: 0.8; }
+        .scroll-hint { margin-top: 3rem; font-size: 0.8rem; opacity: 0.5; animation: bounce 2s infinite; }
+
+        /* --- SECTION 2: THE CARDS --- */
+        .story-section { margin-top: 5rem; }
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #bfa1ff;
+        }
+        .card h2 { margin-bottom: 1rem; font-size: 1.5rem; }
+
+        /* --- SECTION 3: INTERACTIVE INPUT --- */
+        .write-section { margin-top: 5rem; margin-bottom: 5rem; }
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            transition: border 0.3s;
+        }
+        textarea:focus { border-color: #bfa1ff; }
+        
+        .send-btn {
+            margin-top: 1rem;
+            background: #bfa1ff;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .send-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(191, 161, 255, 0.5);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; font-size: 0.8rem; opacity: 0.4; padding-bottom: 2rem; }
+
+
+
+        /* ----------------------------
+         */
+
+         .meta-note {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 3rem;
+            border-left: 2px solid #333;
+            padding-left: 1rem;
+            font-style: italic;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            opacity: 0; /* Hidden initially for animation */
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Staggered animation for paragraphs */
+        .letter-content p:nth-child(1) { animation-delay: 0.2s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.5s; }
+        .letter-content p:nth-child(3) { animation-delay: 0.8s; }
+        .letter-content p:nth-child(4) { animation-delay: 1.1s; }
+        .letter-content p:nth-child(5) { animation-delay: 1.4s; }
+        .letter-content p:nth-child(6) { animation-delay: 1.7s; }
+        .letter-content p:nth-child(7) { animation-delay: 2.0s; }
+        .letter-content p:nth-child(8) { animation-delay: 2.3s; }
+        .letter-content p:nth-child(9) { animation-delay: 2.6s; }
+        .letter-content p:nth-child(10) { animation-delay: 2.9s; }
+        .letter-content p:nth-child(11) { animation-delay: 3.2s; }
+
+        /* Highlights */
+        .highlight { color: #bfa1ff; text-shadow: 0 0 8px rgba(191, 161, 255, 0.3); }
+        .strong { color: #fff; font-weight: bold; }
+
+        /* --- DIVIDER --- */
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #333, transparent);
+            margin: 3rem 0;
+        }
+
+        /* --- INTERACTIVE INPUT --- */
+        .write-section { text-align: left; }
+        .write-label { display: block; margin-bottom: 1rem; color: #888; font-size: 0.9rem; }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            transition: border 0.3s;
+        }
+        textarea:focus { border-color: #bfa1ff; background: rgba(255, 255, 255, 0.05); }
+        
+        .send-btn {
+            margin-top: 1rem;
+            background: transparent;
+            color: #bfa1ff;
+            border: 1px solid #bfa1ff;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        .send-btn:hover {
+            background: #bfa1ff;
+            color: #000;
+            box-shadow: 0 0 15px rgba(191, 161, 255, 0.4);
+        }
+        /* --- LINKS SECTION --- */
+        .links-wrapper {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 3.5s;
+        }
+        .link-label { font-size: 0.9rem; color: #888; margin-bottom: 1rem; display: block; }
+        
+        .void-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            color: #e0e0e0;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .void-link:hover {
+            border-color: #bfa1ff;
+            background: rgba(191, 161, 255, 0.08);
+            transform: translateX(5px);
+        }
+        .void-link span { font-size: 0.9rem; }
+        .arrow { color: #bfa1ff; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(10px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <div class="container">
+        <section class="hero">
+            <p>hey angel,</p>
+            <h1>welcome to <br><span class="highlight">the void.</span></h1>
+            <p>you’ve been liking the posts. you’ve been reading the silence.<br>so i built this space just for you.</p>
+            <div class="scroll-hint">↓ scroll to read the story</div>
+        </section>
+
+        <!-- <section class="story-section">
+            <div class="card">
+                <h2>01. the origin</h2>
+                <p>i didn't start writing because i wanted to be heard. i started writing because the noise in the real world got too loud. "void" isn't about emptiness. it's about the space where you can finally breathe.</p>
+            </div>
+
+            <div class="card">
+                <h2>02. why i write</h2>
+                <p>every post you liked was a piece of a puzzle. it's about looking at the dark parts of life and finding something beautiful in them. it’s rare to find someone who gets that without explanation.</p>
+            </div>
+
+            <!-- <div class="card">
+                <h2>03. the connection</h2>
+                <p>most people scroll past. you stopped. you waited. you messaged. that means something. in a world of quick swipes, you actually paid attention.</p>
+            </div> -->
+        <!-- </section> --> 
+        <div class="container">
+        
+        
+        <div class="meta-note">
+            Note — this isn’t motivation. It’s just me being me — raw, unfiltered, writing in my flow state. If anything I write feels off or too much, tell me.
+        </div>
+
+        <div class="letter-content">
+            <p>You said you wanted to know me.<br>
+            So here I am… slowly opening the door.</p>
+
+            <p>Before you read — <span class="highlight">take a slow breath…</span> and take your time.</p>
+
+            <p>I’m not here to impress you.<br>
+            I’m here to be understood.<br>
+            And maybe understand you too.</p>
+
+            <p>I used to write and delete—but your message gave me a reason to write without thinking “good or bad.”<br>
+            Just truth, just me.</p>
+
+            <p>Friendship usually deepens with time.<br>
+            But I believe something deeper exists that isn’t bound by time at all—<br>
+            <span class="strong">connection.</span><br>
+            Sometimes a moment builds it… not months.</p>
+
+            <p>And don’t blush yet—<br>
+            I’m not saying anything dramatic.</p>
+
+            <p>When I say “Angel”, it’s not about your name.<br>
+            It’s about the <span class="highlight">energy</span> I felt from the way you wrote to me.<br>
+            Warm, curious, a little lost, a little strong—<br>
+            that’s angelic to me.</p>
+
+            <p>And you calling yourself “unloved”…<br>
+            that isn’t your fault.<br>
+            You were never short of love—<br>
+            <span class="strong">you were short of being understood.</span></p>
+
+            <p>I’m not here to judge you.<br>
+            Not to fix you.<br>
+            Not to heal you.</p>
+
+            <p>Just… here.<br>
+            Listening.<br>
+            Honestly.<br>
+            Patiently.</p>
+
+            <p>And now, since you wanted to know me…<br>
+            Let’s begin.</p>
+        </div>
+        <div class="links-wrapper">
+            <span class="link-label">/// explore the void</span>
+            
+            <a href="https://amitesh-portfolio-three.vercel.app/" target="_blank" class="void-link">
+                <span>My Portfolio</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="https://void-ai-self.vercel.app/" target="_blank" class="void-link">
+                <span>Void AI</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="https://void-drop.vercel.app/" target="_blank" class="void-link">
+                <span>Void Drop</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+        <hr>
+
+        <section class="write-section">
+            <label class="write-label">If you want to say something back, the door is open:</label>
+            
+            <form action="https://formspree.io/f/mjknaboy" method="POST">
+                <textarea name="message" placeholder="..." required></textarea>
+                <button type="submit" class="send-btn">Send to Void</button>
+            </form>
+
+        </section>
+
+    </div>
+        <!-- <section class="write-section">
+            <h2>your turn.</h2>
+            <p style="margin-bottom: 1rem; opacity: 0.7;">write something. tell me what you think, or just say hi. when you click send, it'll reach me directly.</p>
+            
+            <textarea id="msgInput" placeholder="type your message to the void here..."></textarea>
+            <button class="send-btn" onclick="sendToWhatsApp()">send to me 📨</button>
+        </section> -->
+
+        <footer>
+            created by Amitesh <br> exclusively for angel.
+        </footer>
+    </div>
+
+    <!-- <script>
+        function sendToWhatsApp() {
+            const input = document.getElementById('msgInput').value;
+            if(!input) {
+                alert("the void is empty, but your message shouldn't be. write something first :)");
+                return;
+            }
+
+            // --- CONFIGURATION ---
+            // REPLACE THE NUMBER BELOW WITH YOUR OWN WHATSAPP NUMBER
+            // Keep the country code (e.g., 91 for India). No + or - signs.
+            const myNumber = "8957959391"; 
+            
+            const encodedMsg = encodeURIComponent("Hey, I was reading your page... \n\n" + input);
+            const url = `https://wa.me/${myNumber}?text=${encodedMsg}`;
+            
+            window.open(url, '_blank');
+        }
+    </script> -->
+</body>
+</html>
